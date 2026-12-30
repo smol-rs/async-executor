@@ -217,6 +217,11 @@ impl StaticExecutor {
     ///
     /// Running a scheduled task means simply polling its future once.
     ///
+    /// If no task is scheduled, this returns `false` without registering the
+    /// caller for a wakeup. Repeated calls while waiting for work can busy-loop.
+    /// Prefer [`Self::run`] to drive the executor, or [`Self::tick`] when an
+    /// integration needs to wait for and poll a single task.
+    ///
     /// # Examples
     ///
     /// ```
@@ -241,6 +246,9 @@ impl StaticExecutor {
     /// Running a task means simply polling its future once.
     ///
     /// If no tasks are scheduled when this method is called, it will wait until one is scheduled.
+    ///
+    /// Prefer [`Self::run`] for continuously driving the executor. Use this
+    /// method when an integration needs to wait for and poll just one task.
     ///
     /// # Examples
     ///
@@ -406,6 +414,11 @@ impl StaticLocalExecutor {
     ///
     /// Running a scheduled task means simply polling its future once.
     ///
+    /// If no task is scheduled, this returns `false` without registering the
+    /// caller for a wakeup. Repeated calls while waiting for work can busy-loop.
+    /// Prefer [`Self::run`] to drive the executor, or [`Self::tick`] when an
+    /// integration needs to wait for and poll a single task.
+    ///
     /// # Examples
     ///
     /// ```
@@ -428,6 +441,9 @@ impl StaticLocalExecutor {
     /// Running a task means simply polling its future once.
     ///
     /// If no tasks are scheduled when this method is called, it will wait until one is scheduled.
+    ///
+    /// Prefer [`Self::run`] for continuously driving the executor. Use this
+    /// method when an integration needs to wait for and poll just one task.
     ///
     /// # Examples
     ///
